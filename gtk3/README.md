@@ -13,6 +13,25 @@ Port of Win32InputVisualizer.
 The version (`APP_VERSION` at the top of `main.cpp`) is shown in the
 window title and the HUD header.
 
+## Cross compiling
+
+    make ARCH=arm64          # also armhf, riscv64, amd64
+    make cross-all           # arm64 and armhf
+    make ARCH=arm64 SYSROOT=/path/to/arm64-rootfs
+
+The output is `input-visualizer-<arch>`. Debian/Ubuntu setup for arm64:
+
+    sudo apt install g++-aarch64-linux-gnu
+    sudo dpkg --add-architecture arm64
+    # Ubuntu only: restrict existing sources to amd64 and add ports.ubuntu.com
+    # sources for arm64 (see below), then:
+    sudo apt update && sudo apt install libgtk-3-dev:arm64
+
+If multiarch gives dependency conflicts, build a rootfs instead and use SYSROOT:
+
+    sudo debootstrap --arch arm64 --include=libgtk-3-dev,libc6-dev,g++ \
+        bookworm /opt/arm64-root http://deb.debian.org/debian
+
 ## Keys
 
 F11 / Alt+Enter full screen, Shift+F11 all monitors (X11), Esc exit,
