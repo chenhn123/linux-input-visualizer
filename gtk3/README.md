@@ -8,7 +8,10 @@ Port of Win32InputVisualizer.
     sudo apt install build-essential pkg-config libgtk-3-dev   # Debian/Ubuntu
     sudo dnf install gcc-c++ make pkgconf-pkg-config gtk3-devel # Fedora
     make
-    ./input-visualizer [--fullscreen] [--no-hud]
+    ./input-visualizer [--fullscreen] [--no-hud] [--version]
+
+The version (`APP_VERSION` at the top of `main.cpp`) is shown in the
+window title and the HUD header.
 
 ## Keys
 

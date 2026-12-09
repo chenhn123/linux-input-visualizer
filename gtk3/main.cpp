@@ -5,12 +5,15 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <cstdio>
 #include <cstring>
 #include <deque>
 #include <map>
 #include <set>
 #include <string>
 #include <vector>
+
+#define APP_VERSION "1.0.0"   // bump on each release
 
 namespace {
 
@@ -486,7 +489,7 @@ void drawHud(cairo_t* cr, int width, int height) {
     const double top = width > 800 ? 12 : y + 36;
     panel(cr, 12, top, panelW, 74 + 16.0 * app.log.size());
     char buf[200];
-    g_snprintf(buf, sizeof buf, "Linux Input Visualizer  %dx%d  (%s)", width, height,
+    g_snprintf(buf, sizeof buf, "Linux Input Visualizer v" APP_VERSION "  %dx%d  (%s)", width, height,
                G_OBJECT_TYPE_NAME(gdk_display_get_default()));
     text(cr, 24, top + 20, buf, white, 13);
     g_snprintf(buf, sizeof buf, "Strokes: %zu   Events  Mouse: %llu  Touch: %llu  Pen: %llu",
@@ -538,6 +541,11 @@ void onRealize(GtkWidget* widget, gpointer) {
 }  // namespace
 
 int main(int argc, char** argv) {
+    for (int i = 1; i < argc; ++i)
+        if (!std::strcmp(argv[i], "--version")) {
+            std::puts("Linux Input Visualizer " APP_VERSION);
+            return 0;
+        }
     gtk_init(&argc, &argv);
     bool full = false;
     for (int i = 1; i < argc; ++i) {
@@ -546,7 +554,7 @@ int main(int argc, char** argv) {
     }
 
     app.window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
-    gtk_window_set_title(GTK_WINDOW(app.window), "Linux Input Visualizer (Touch/Mouse/Pen)");
+    gtk_window_set_title(GTK_WINDOW(app.window), "Linux Input Visualizer v" APP_VERSION " (Touch/Mouse/Pen)");
     gtk_window_set_default_size(GTK_WINDOW(app.window), 1280, 800);
     app.canvas = gtk_drawing_area_new();
     gtk_widget_add_events(app.canvas,
